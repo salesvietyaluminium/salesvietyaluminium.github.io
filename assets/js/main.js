@@ -9,7 +9,7 @@
                   Getform / Google Apps Script rồi dán URL vào đây.
 ------------------------------------------------------------ */
 const CONFIG = {
-  salesEmail: 'vietyaluminium@gmail.com',
+  salesEmail: 'khanhle0630@gmail.com',
   formEndpoint: ''
 };
 
@@ -105,8 +105,8 @@ const EN = {
   catCompany: 'Company', catCapability: 'Capability', catTech: 'Technical', catService: 'Services', readMore: 'Read article',
   ctKicker: 'Contact Sales',
   ctTitle: 'Get a quote for your project',
-  ctSub: 'Fill in the form or contact us directly. If you have a drawing, attach it by email or Zalo/WeChat for a more accurate quote.',
-  ctHotline: 'Sales hotline', ctFactory: 'Factory',
+  ctSub: 'Fill in the form or contact us directly. If you have a drawing, attach it by email, WhatsApp or WeChat for a more accurate quote.',
+  ctHotline: 'Sales – Mr Khánh', ctFactory: 'Factory',
   ctAddress: 'Lot CN11, Nguyen Khe Industrial Cluster (Phase 2), Phuc Thinh Commune, Hanoi, Vietnam',
   ctMap: 'Directions on Google Maps',
   fmTitle: 'Request for quotation',
@@ -131,7 +131,7 @@ const MSG = {
     sending: 'Đang gửi...',
     ok: 'Đã gửi yêu cầu. Phòng Kinh doanh sẽ liên hệ lại với bạn sớm.',
     mailto: 'Ứng dụng email đã được mở với nội dung yêu cầu. Bấm Gửi trong email để hoàn tất.',
-    fail: 'Chưa gửi được. Vui lòng gọi 0904 217 729 hoặc email ' + CONFIG.salesEmail + '.',
+    fail: 'Chưa gửi được. Vui lòng gọi Mr Khánh +84 969 869 427 hoặc email ' + CONFIG.salesEmail + '.',
     fix: 'Vui lòng kiểm tra lại các ô được đánh dấu.',
     menuOpen: 'Mở menu', menuClose: 'Đóng menu'
   },
@@ -139,7 +139,7 @@ const MSG = {
     sending: 'Sending...',
     ok: 'Request sent. Our Sales team will get back to you shortly.',
     mailto: 'Your email app has opened with the request. Press Send to complete it.',
-    fail: 'Could not send. Please call +84 904 217 729 or email ' + CONFIG.salesEmail + '.',
+    fail: 'Could not send. Please call Mr Khánh +84 969 869 427 or email ' + CONFIG.salesEmail + '.',
     fix: 'Please check the highlighted fields.',
     menuOpen: 'Open menu', menuClose: 'Close menu'
   }
