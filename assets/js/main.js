@@ -183,6 +183,23 @@ const MSG = {
 
   $$('.lang-switch button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 
+  /* ---------- Anh loi tam thoi: tu tai lai, toi da 3 lan ---------- */
+  const isLocal = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  if (isLocal) document.documentElement.classList.add('is-local');   // chi hien ten file con thieu khi xem tren may
+  function retryImage(img, n) {
+    if (n > 3) return;
+    setTimeout(() => {
+      const probe = new Image();
+      probe.onload = () => { img.loading = 'eager'; img.src = probe.src; img.parentNode.classList.remove('missing'); };
+      probe.onerror = () => retryImage(img, n + 1);
+      probe.src = img.getAttribute('src').split('?')[0] + '?r=' + n;
+    }, 1500 * n);
+  }
+  $$('.ph img').forEach(img => {
+    img.addEventListener('error', () => retryImage(img, 1), { once: true });
+    if (img.parentNode.classList.contains('missing')) retryImage(img, 1);   // loi truoc khi script chay
+  });
+
   /* ---------- Menu mobile ---------- */
   const nav = $('#main-nav');
   const toggle = $('.nav-toggle');
