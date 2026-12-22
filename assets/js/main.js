@@ -10,7 +10,7 @@
 ------------------------------------------------------------ */
 const CONFIG = {
   salesEmail: 'ngoc.vietyaluminum@gmail.com',
-  formEndpoint: ''
+  formEndpoint: 'https://formspree.io/f/xjyranre'
 };
 
 /* ---- Bản dịch tiếng Anh (tiếng Việt lấy từ HTML) ---------- */
@@ -118,7 +118,7 @@ const EN = {
   fmQty: 'Estimated quantity', fmQtyPh: 'e.g. 2 tons/month',
   fmMsg: 'Your requirements', fmMsgPh: 'Profile code, alloy, finish, colour, required delivery date...',
   fmSubmit: 'Send quote request',
-  fmNote: 'Your details are used only to reply to your enquiry and are never shared with third parties.',
+  fmNote: 'Your details are used only to reply to your enquiry. The form is delivered through Formspree.',
   footerSub: 'Viet Y Aluminium Co., Ltd · VIT Group',
   slogan: '“Trust begins with quality”',
   footerLinks: 'Quick links', footerCorp: 'Corporate website', footerContact: 'Sales',
@@ -275,12 +275,26 @@ const MSG = {
     data.language = lang;
 
     if (CONFIG.formEndpoint) {
+      const btn = form.querySelector('[type="submit"]');
+      if (btn.disabled) return;                 // đang gửi: bỏ qua lần bấm thứ hai
+      btn.disabled = true;
       status.textContent = MSG[lang].sending;
+      const payload = {
+        _subject: 'Yêu cầu báo giá / RFQ – ' + data.name + (data.company ? ' (' + data.company + ')' : ''),
+        'Họ tên': data.name,
+        'Công ty': data.company || '-',
+        'Điện thoại': data.phone,
+        'Sản phẩm': data.product || '-',
+        'Số lượng': data.qty || '-',
+        'Nội dung': data.message || '-',
+        'Ngôn ngữ trang': lang === 'en' ? 'English' : 'Tiếng Việt'
+      };
+      if (data.email) payload.email = data.email;   // có email thì Ms Ngọc bấm Trả lời là tới khách
       try {
         const res = await fetch(CONFIG.formEndpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(data)
+          body: JSON.stringify(payload)
         });
         if (!res.ok) throw new Error(res.status);
         form.reset();
@@ -289,6 +303,8 @@ const MSG = {
       } catch (err) {
         status.textContent = MSG[lang].fail;
         status.classList.add('fail');
+      } finally {
+        btn.disabled = false;
       }
       return;
     }
