@@ -1,0 +1,44 @@
+/* Trang mã sản phẩm (ma-san-pham.html). Màu và nút dùng chung với style.css */
+.cat-head { background: var(--bg-alt); border-bottom: 1px solid var(--line); padding: 36px 0 28px; }
+.cat-back { font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; min-height: 40px; }
+.cat-head h1 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; margin: 4px 0 8px; }
+.cat-head p { color: var(--muted); max-width: 720px; }
+#cat-q { width: 100%; max-width: 460px; font: inherit; font-size: 16px; padding: 12px 14px; min-height: 48px; border: 1px solid #8A9098; border-radius: 8px; background: #fff; color: var(--ink); }
+#cat-q:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(183,28,36,.15); }
+
+.cat-toc, .cat-subnav { display: flex; flex-wrap: wrap; gap: 8px; }
+.cat-toc { margin-top: 18px; }
+.cat-subnav { margin-bottom: 8px; }
+.cat-toc a, .cat-subnav a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; }
+.cat-toc a:hover, .cat-subnav a:hover { border-color: var(--red); color: var(--red); }
+.cat-toc b, .cat-subnav b { color: var(--muted); font-weight: 600; font-size: 13px; }
+
+.cat-body { padding-top: 40px; padding-bottom: 72px; }
+.cat-group { margin-bottom: 56px; }
+.cat-group h2 { font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; }
+.cat-sub { padding-top: 24px; }
+.cat-sub h3 { font-size: 18px; margin-bottom: 14px; }
+.cat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.cat-card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fff; }
+.cat-card[hidden], .cat-sub[hidden], .cat-group[hidden] { display: none; }
+.cat-img { display: block; width: 100%; aspect-ratio: 3 / 2; padding: 0; border: 0; background: #fff no-repeat; background-size: 400% 400%; }
+button.cat-img { cursor: zoom-in; border-bottom: 1px solid var(--line); }
+button.cat-img:focus-visible { outline-offset: -3px; }
+.cat-cap { display: flex; flex: 1; align-items: flex-end; justify-content: space-between; gap: 10px; padding: 12px 14px; }
+.cat-cap h4 { margin: 0; font-size: 15px; align-self: flex-start; min-width: 0; }
+.cat-cap h4 strong { display: block; }
+.cat-cap h4 span { display: block; font-weight: 400; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.cat-ask { flex: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--red); background: none; border: 0; padding: 0 2px; min-height: 40px; cursor: pointer; }
+.cat-ask:hover { text-decoration: underline; }
+
+#cat-zoom { width: min(960px, calc(100vw - 24px)); max-width: none; padding: 0; border: 0; border-radius: 12px; overflow: hidden; }
+#cat-zoom::backdrop { background: rgba(20, 22, 25, .72); }
+.cat-zoom-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 18px; border-top: 1px solid var(--line); }
+.cat-zoom-bar h2 { flex: 1 1 200px; font-size: 17px; margin: 0; }
+.cat-close { background: #fff; border-color: var(--line); color: var(--ink); }
+
+@media (max-width: 1024px) { .cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .cat-cap { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 0; padding: 10px 12px 4px; }
+}
