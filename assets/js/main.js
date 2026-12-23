@@ -162,7 +162,8 @@ const MSG = {
   const metaDesc = $('meta[name="description"]');
   const viDesc = metaDesc ? metaDesc.content : '';
   $$('[data-i18n]').forEach(el => { el.dataset.vi = el.innerHTML; });
-  $$('[data-i18n-ph]').forEach(el => { el.dataset.viPh = el.placeholder; });
+  $$('[data-i18n-ph], [data-ph-en]').forEach(el => { el.dataset.viPh = el.placeholder; });
+  $$('[data-en]').forEach(el => { el.dataset.vi = el.innerHTML; });   // trang mã sản phẩm: bản dịch nằm ngay trong thẻ
 
   function setLang(next) {
     lang = next === 'en' ? 'en' : 'vi';
@@ -174,8 +175,11 @@ const MSG = {
     $$('[data-i18n-ph]').forEach(el => {
       el.placeholder = lang === 'en' ? (EN[el.dataset.i18nPh] || el.dataset.viPh) : el.dataset.viPh;
     });
-    document.title = lang === 'en' ? EN._title : viTitle;
-    if (metaDesc) metaDesc.content = lang === 'en' ? EN._desc : viDesc;
+    $$('[data-en]').forEach(el => { el.innerHTML = lang === 'en' ? el.dataset.en.replace(/&/g, '&amp;') : el.dataset.vi; });
+    $$('[data-ph-en]').forEach(el => { el.placeholder = lang === 'en' ? el.dataset.phEn : el.dataset.viPh; });
+    const isHome = !!$('#quote-form');
+    document.title = lang !== 'en' ? viTitle : isHome ? EN._title : 'Aluminium profile codes with drawings | Viet Y Aluminium';
+    if (metaDesc && isHome) metaDesc.content = lang === 'en' ? EN._desc : viDesc;
     $$('.lang-switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     updateToggleLabel();
     try { localStorage.setItem('lang', lang); } catch (e) {}
@@ -242,6 +246,7 @@ const MSG = {
 
   /* ---------- Form báo giá ---------- */
   const form = $('#quote-form');
+  if (!form) { start(); return; }             // trang mã sản phẩm không có form
   const status = $('.form-status', form);
 
   function check(input) {
@@ -328,11 +333,23 @@ const MSG = {
     status.classList.add('ok');
   });
 
+  /* ---------- Đến từ trang mã sản phẩm: điền sẵn mã vào form ---------- */
+  const from = new URLSearchParams(location.search);
+  const code = (from.get('ma') || '').slice(0, 100);
+  if (code) {
+    form.elements.message.value = code + '\n';
+    const o = productSelect.options[+from.get('nhom')];
+    if (o) productSelect.value = o.value;
+  }
+  start();
+
   /* ---------- Khởi động ---------- */
+  function start() {
   const y = $('#year'); if (y) y.textContent = new Date().getFullYear();
   let initial = 'vi';
   const q = new URLSearchParams(location.search).get('lang');
   if (q) initial = q;
   else { try { initial = localStorage.getItem('lang') || 'vi'; } catch (e) {} }
   setLang(initial);
+  }
 })();
