@@ -103,10 +103,10 @@ const EN = {
   mk1: 'United States', mk2: 'European Union', mk3: 'Japan', mk4: 'South Korea', mk5: 'Taiwan', mk6: 'China', mk7: 'Vietnam',
   newsKicker: 'News', newsTitle: 'Latest articles', allNews: 'All articles',
   catCompany: 'Company', catCapability: 'Capability', catTech: 'Technical', catService: 'Services', readMore: 'Read article',
-  ctKicker: 'Contact Sales',
+  ctKicker: 'Contact',
   ctTitle: 'Get a quote for your project',
   ctSub: 'Fill in the form or contact us directly. If you have a drawing, attach it by email, WhatsApp or WeChat for a more accurate quote.',
-  ctHotline: 'Sales – Ngọc', ctFactory: 'Factory',
+  ctFactory: 'Factory',
   ctAddress: 'Lot CN11, Nguyen Khe Industrial Cluster (Phase 2), Phuc Thinh Commune, Hanoi, Vietnam',
   ctMap: 'Directions on Google Maps',
   fmTitle: 'Request for quotation',
@@ -121,7 +121,7 @@ const EN = {
   fmNote: 'Your details are used only to reply to your enquiry. The form is delivered through Formspree.',
   footerSub: 'Viet Y Aluminium Co., Ltd · VIT Group',
   slogan: '“Trust begins with quality”',
-  footerLinks: 'Quick links', footerCorp: 'Corporate website', footerContact: 'Sales',
+  footerLinks: 'Quick links', footerCorp: 'Corporate website', footerContact: 'Contact',
   rights: 'Sales Department.', toTop: 'Back to top ↑',
   mbCall: 'Call', mbQuote: 'Quote'
 };
