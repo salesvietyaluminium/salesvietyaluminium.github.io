@@ -260,6 +260,11 @@ a.std-card:hover { border-color: var(--red); box-shadow: var(--shadow); }
 .contact-list { display: grid; gap: 18px; margin-top: 28px; }
 .contact-list li { display: flex; gap: 14px; align-items: flex-start; }
 .contact-list small { display: block; font-size: 13px; color: var(--muted); }
+.person { display: flex; flex-wrap: wrap; gap: 4px 28px; min-width: 0; }
+.person strong { flex-basis: 100%; font-size: 17px; }
+.person p { margin: 0; }
+.foot-person + .foot-person { margin-top: 8px; }
+.foot-person strong { color: #fff; }
 .contact-list a, .contact-list span { font-weight: 600; color: var(--ink); }
 .contact-list .link-ext { display: inline-flex; margin-top: 4px; color: var(--red); font-size: 14px; }
 
