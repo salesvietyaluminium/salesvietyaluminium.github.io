@@ -178,7 +178,7 @@ const MSG = {
     $$('[data-en]').forEach(el => { el.innerHTML = lang === 'en' ? el.dataset.en.replace(/&/g, '&amp;') : el.dataset.vi; });
     $$('[data-ph-en]').forEach(el => { el.placeholder = lang === 'en' ? el.dataset.phEn : el.dataset.viPh; });
     const isHome = !!$('#quote-form');
-    document.title = lang !== 'en' ? viTitle : isHome ? EN._title : 'Aluminium profile codes with drawings | Viet Y Aluminium';
+    document.title = lang !== 'en' ? viTitle : isHome ? EN._title : document.documentElement.dataset.titleEn || 'Aluminium profile codes with drawings | Viet Y Aluminium';
     if (metaDesc && isHome) metaDesc.content = lang === 'en' ? EN._desc : viDesc;
     $$('.lang-switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     updateToggleLabel();
